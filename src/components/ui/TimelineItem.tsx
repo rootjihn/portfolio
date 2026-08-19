@@ -4,6 +4,7 @@ type TimelineItemProps = {
   subtitle: string
   description: string
   details: string[]
+  note?: string
 }
 
 export function TimelineItem({
@@ -12,6 +13,7 @@ export function TimelineItem({
   subtitle,
   description,
   details,
+  note,
 }: TimelineItemProps) {
   return (
     <article className="timeline-item">
@@ -20,11 +22,14 @@ export function TimelineItem({
         <h3>{title}</h3>
         <p className="timeline-subtitle">{subtitle}</p>
         <p>{description}</p>
-        <ul className="highlight-list">
-          {details.map((detail) => (
-            <li key={detail}>{detail}</li>
-          ))}
-        </ul>
+        {details.length > 0 ? (
+          <ul className="highlight-list">
+            {details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
+        ) : null}
+        {note ? <p className="timeline-note">{note}</p> : null}
       </div>
     </article>
   )

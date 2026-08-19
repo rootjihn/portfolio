@@ -4,10 +4,11 @@ export type NavItem = {
 }
 
 export const navigationItems: NavItem[] = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Publications', href: '#publications' },
-  { label: 'Contact', href: '#contact' },
+  { label: '소개', href: '#about' },
+  { label: '기술 스택', href: '#skills' },
+  { label: '프로젝트', href: '#projects' },
+  { label: '경험', href: '#experience' },
+  { label: '수상', href: '#awards' },
+  { label: '연구 / 논문', href: '#publications' },
+  { label: '연락처', href: '#contact' },
 ]

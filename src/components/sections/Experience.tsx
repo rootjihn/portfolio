@@ -6,9 +6,9 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      eyebrow="Experience"
+      eyebrow="경험"
       title="경험"
-      description="확인된 경험을 입력하기 전까지는 TODO 항목으로 유지합니다."
+      description="교육, 군 복무, 학력 이력을 실제 제공 데이터 기반으로 정리했습니다."
     >
       <div className="timeline">
         {experiences.map((experience) => (
@@ -19,6 +19,7 @@ export function Experience() {
             subtitle={experience.role}
             description={experience.description}
             details={experience.details}
+            note={experience.note}
           />
         ))}
       </div>
