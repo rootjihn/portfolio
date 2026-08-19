@@ -12,7 +12,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
       id="projects"
       eyebrow="프로젝트"
       title="프로젝트"
-      description="ROS2, Digital Twin, LLM-Modbus 제어를 중심으로 실제 수행 프로젝트를 정리했습니다."
+      description="ROS2와 Digital Twin을 중심으로 실제 하드웨어와 소프트웨어를 연결한 프로젝트를 정리했습니다."
     >
       <div className="projects-grid">
         {projects.map((project) => (

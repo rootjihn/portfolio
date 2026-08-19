@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import type { Project } from '../../data/projects'
+import type { Project, ProjectImage } from '../../data/projects'
+import { TechIconList } from '../ui/TechIconList'
 
 type ProjectDetailPageProps = {
   project: Project
@@ -29,13 +30,40 @@ function DetailListSection({
   )
 }
 
+function DetailMediaItem({ image }: { image: ProjectImage }) {
+  const [imageFailed, setImageFailed] = useState(false)
+
+  if (imageFailed) {
+    return null
+  }
+
+  const className = [
+    'detail-media-item',
+    image.fit === 'contain' ? 'is-contain' : '',
+    image.variant === 'wide' ? 'is-wide' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  return (
+    <figure className={className}>
+      <img
+        src={image.src}
+        alt={image.alt}
+        onError={() => setImageFailed(true)}
+      />
+      {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+    </figure>
+  )
+}
+
 export function ProjectDetailPage({
   project,
   onBackToProjects,
 }: ProjectDetailPageProps) {
   const [imageFailed, setImageFailed] = useState(false)
-  const showImage = project.image && !imageFailed
-  const hasMedia = project.detail.media.length > 0
+  const showImage = project.detailImage && !imageFailed
+  const hasImages = project.detail.images.length > 0
 
   return (
     <main className="project-detail-page">
@@ -68,7 +96,7 @@ export function ProjectDetailPage({
         <div className="project-detail-media" aria-hidden="true">
           {showImage ? (
             <img
-              src={project.image}
+              src={project.detailImage}
               alt=""
               onError={() => setImageFailed(true)}
             />
@@ -80,11 +108,7 @@ export function ProjectDetailPage({
 
       <section className="project-detail-section">
         <h2>기술 스택</h2>
-        <div className="tag-list">
-          {project.techStack.map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
-        </div>
+        <TechIconList items={project.techStack} label={`${project.title} 기술 스택`} />
       </section>
 
       <section className="project-detail-section">
@@ -111,15 +135,12 @@ export function ProjectDetailPage({
         />
       </div>
 
-      {hasMedia ? (
+      {hasImages ? (
         <section className="project-detail-section">
           <h2>사진 / 영상</h2>
           <div className="detail-media-grid">
-            {project.detail.media.map((media) => (
-              <figure className="detail-media-item" key={media.src}>
-                <img src={media.src} alt={media.alt} />
-                {media.caption ? <figcaption>{media.caption}</figcaption> : null}
-              </figure>
+            {project.detail.images.map((image) => (
+              <DetailMediaItem image={image} key={image.src} />
             ))}
           </div>
         </section>

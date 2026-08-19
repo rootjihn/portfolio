@@ -1,3 +1,11 @@
+export type ProjectImage = {
+  src: string
+  alt: string
+  caption?: string
+  fit?: 'cover' | 'contain'
+  variant?: 'default' | 'wide'
+}
+
 export type Project = {
   id: string
   title: string
@@ -11,6 +19,7 @@ export type Project = {
   demoUrl: string
   image: string
   imageAlt: string
+  detailImage: string
   imageFolder: string
   awardBadge?: string
   detailPath: string
@@ -18,11 +27,7 @@ export type Project = {
     architecture: string[]
     roleDetails: string[]
     problemSolving: string[]
-    media: {
-      src: string
-      alt: string
-      caption?: string
-    }[]
+    images: ProjectImage[]
   }
 }
 
@@ -48,6 +53,7 @@ export const projects: Project[] = [
     demoUrl: '',
     image: '/images/projects/lumi/cover.jpg',
     imageAlt: 'LUMI 프로젝트 대표 이미지',
+    detailImage: '/images/projects/lumi/lumi-robot.jpg',
     imageFolder: '/images/projects/lumi/',
     awardBadge: 'SSAFY 공통프로젝트 우수상',
     detailPath: '/projects/lumi',
@@ -55,7 +61,39 @@ export const projects: Project[] = [
       architecture: [],
       roleDetails: [],
       problemSolving: [],
-      media: [],
+      images: [
+        {
+          src: '/images/projects/lumi/system-architecture.png',
+          alt: 'LUMI 시스템 아키텍처',
+          caption: 'LUMI 시스템 아키텍처',
+          fit: 'contain',
+        },
+        {
+          src: '/images/projects/lumi/web-monitoring.png',
+          alt: '전 과정 관리자 웹 관제',
+          caption: '전 과정 관리자 웹 관제',
+          fit: 'contain',
+        },
+        {
+          src: '/images/projects/lumi/hardware-lower.png',
+          alt: 'LUMI 1층 하부 하드웨어 구성',
+          caption: 'LUMI 1층 하부 하드웨어 구성',
+          fit: 'contain',
+        },
+        {
+          src: '/images/projects/lumi/hardware-upper.png',
+          alt: 'LUMI 2층 상부 하드웨어 구성',
+          caption: 'LUMI 2층 상부 하드웨어 구성',
+          fit: 'contain',
+        },
+        {
+          src: '/images/projects/lumi/lumi-presentation.png',
+          alt: 'SSAFY 15기 공통프로젝트 발표회',
+          caption: 'SSAFY 15기 공통프로젝트 발표회',
+          fit: 'contain',
+          variant: 'wide',
+        },
+      ],
     },
   },
   {
@@ -88,53 +126,52 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/rootjihn/semiconductor-digital-twin',
     demoUrl: '',
-    image: '/images/projects/semiconductor/cover.jpg',
+    image: '/images/projects/semiconductor/cover.png',
     imageAlt: 'Semiconductor Digital Twin 프로젝트 대표 이미지',
+    detailImage: '/images/projects/semiconductor/dashboard-overview.png',
     imageFolder: '/images/projects/semiconductor/',
     detailPath: '/projects/semiconductor-digital-twin',
     detail: {
       architecture: [],
       roleDetails: [],
       problemSolving: [],
-      media: [],
-    },
-  },
-  {
-    id: 'llm-modbus-control',
-    title: 'LLM-Modbus Control',
-    subtitle: 'LLM 기반 Raspberry Pi · Modbus 장비 제어 시스템',
-    summary:
-      '자연어 명령을 LLM으로 해석하고 Modbus TCP를 통해 Raspberry Pi 기반 하드웨어 제어로 연결하는 시스템을 구현한 프로젝트입니다.',
-    role: 'Developer',
-    period: '2026',
-    techStack: [
-      'Python',
-      'Raspberry Pi',
-      'Modbus TCP',
-      'pymodbus',
-      'Ollama',
-      'Qwen3',
-      'gpiozero',
-    ],
-    highlights: [
-      '자연어 명령에서 작업 횟수와 시작·초기화 명령을 해석',
-      'LLM 처리 결과를 Modbus Holding Register 값으로 변환',
-      'Modbus TCP 기반 PC Server와 Raspberry Pi Client 구성',
-      'Raspberry Pi의 7-Segment, 물리 버튼, 동작 LED 및 경고 LED 제어',
-      '비상정지 입력과 서버·클라이언트 상태 동기화 로직 구현',
-    ],
-    githubUrl:
-      'https://github.com/rootjihn/LLM-Modbus-Raspberry-Pi-Control-System',
-    demoUrl: '',
-    image: '/images/projects/llm-modbus/cover.jpg',
-    imageAlt: 'LLM-Modbus Control 프로젝트 대표 이미지',
-    imageFolder: '/images/projects/llm-modbus/',
-    detailPath: '/projects/llm-modbus-control',
-    detail: {
-      architecture: [],
-      roleDetails: [],
-      problemSolving: [],
-      media: [],
+      images: [
+        {
+          src: '/images/projects/semiconductor/dashboard-overview.png',
+          alt: '반도체 후공정 통합 관제 대시보드',
+          caption: '반도체 후공정 통합 관제 대시보드',
+        },
+        {
+          src: '/images/projects/semiconductor/dobot-digital-twin.png',
+          alt: 'Dobot Magician 디지털 트윈',
+          caption: 'Dobot Magician 디지털 트윈',
+        },
+        {
+          src: '/images/projects/semiconductor/robodk-delta-process.png',
+          alt: 'RoboDK 기반 공정 시뮬레이션',
+          caption: 'RoboDK 기반 공정 시뮬레이션',
+        },
+        {
+          src: '/images/projects/semiconductor/robodk-process-line.png',
+          alt: 'RoboDK 기반 반도체 후공정 공정 구성',
+          caption: 'RoboDK 기반 반도체 후공정 공정 구성',
+        },
+        {
+          src: '/images/projects/semiconductor/vision-wafer-detection.png',
+          alt: 'RealSense · YOLOv5 기반 Wafer 인식',
+          caption: 'RealSense · YOLOv5 기반 Wafer 인식',
+        },
+        {
+          src: '/images/projects/semiconductor/waffle-pi-autonomous-driving.png',
+          alt: 'TurtleBot3 Waffle Pi 자율주행 물류 이송',
+          caption: 'TurtleBot3 Waffle Pi 자율주행 물류 이송',
+        },
+        {
+          src: '/images/projects/semiconductor/waffle-pi-slam-map.png',
+          alt: 'Waffle Pi SLAM 기반 맵 생성',
+          caption: 'Waffle Pi SLAM 기반 맵 생성',
+        },
+      ],
     },
   },
 ]

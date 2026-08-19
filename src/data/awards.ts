@@ -12,7 +12,7 @@ export const awards: Award[] = [
   {
     id: 'ssafy-common-project-excellence',
     title: '공통프로젝트 우수상',
-    organization: 'Samsung Software AI Academy (SSAFY)',
+    organization: '삼성청년SW·AI아카데미(SSAFY)',
     issuer: '삼성전자 주식회사',
     date: '2026.08.14',
     tags: ['AIoT Track', 'LUMI', '삼성전자 주식회사'],

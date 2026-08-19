@@ -1,10 +1,9 @@
+import { FiMail, FiPhone } from 'react-icons/fi'
+import { SiGithub } from 'react-icons/si'
 import { profile } from '../../data/profile'
 import { Section } from '../layout/Section'
 
 export function Contact() {
-  const hasEmail = profile.email.length > 0
-  const hasResume = profile.resumeUrl.length > 0
-
   return (
     <Section
       id="contact"
@@ -13,22 +12,21 @@ export function Contact() {
       description={profile.contactMessage}
     >
       <div className="contact-panel">
-        <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-          GitHub
-          <span>{profile.githubUrl}</span>
+        <a href={`mailto:${profile.email}`}>
+          <FiMail aria-hidden="true" />
+          <span className="contact-label">Email</span>
+          <span>{profile.email}</span>
         </a>
-        {hasEmail ? (
-          <a href={`mailto:${profile.email}`}>
-            이메일
-            <span>{profile.email}</span>
-          </a>
-        ) : null}
-        {hasResume ? (
-          <a href={profile.resumeUrl} target="_blank" rel="noreferrer">
-            이력서
-            <span>PDF</span>
-          </a>
-        ) : null}
+        <a href={profile.phoneHref}>
+          <FiPhone aria-hidden="true" />
+          <span className="contact-label">Phone</span>
+          <span>{profile.phone}</span>
+        </a>
+        <a href={profile.githubUrl} target="_blank" rel="noreferrer">
+          <SiGithub aria-hidden="true" />
+          <span className="contact-label">GitHub</span>
+          <span>github.com/rootjihn</span>
+        </a>
       </div>
     </Section>
   )

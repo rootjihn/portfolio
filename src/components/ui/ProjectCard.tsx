@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Project } from '../../data/projects'
+import { TechIconList } from './TechIconList'
 
 type ProjectCardProps = {
   project: Project
@@ -44,11 +45,7 @@ export function ProjectCard({ project, onOpenProject }: ProjectCardProps) {
               <dd>{project.role}</dd>
             </div>
           </dl>
-          <div className="tag-list" aria-label={`${project.title} tech stack`}>
-            {project.techStack.map((tech) => (
-              <span key={tech}>{tech}</span>
-            ))}
-          </div>
+          <TechIconList items={project.techStack} label={`${project.title} 기술 스택`} />
           <ul className="highlight-list">
             {project.highlights.slice(0, 5).map((highlight) => (
               <li key={highlight}>{highlight}</li>

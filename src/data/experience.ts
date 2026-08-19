@@ -11,7 +11,7 @@ export type ExperienceItem = {
 export const experiences: ExperienceItem[] = [
   {
     id: 'ssafy',
-    organization: 'Samsung Software AI Academy (SSAFY)',
+    organization: '삼성청년SW·AI아카데미(SSAFY)',
     role: '15th · Embedded Robotics',
     period: '2026 – Present',
     description:

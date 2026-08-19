@@ -1,13 +1,12 @@
+import { useState } from 'react'
 import { profile } from '../../data/profile'
-import { projects } from '../../data/projects'
 
 export function Hero() {
-  const featuredProjects = projects.slice(0, 2)
+  const [photoFailed, setPhotoFailed] = useState(false)
 
   return (
     <section className="hero-section reveal" id="hero">
       <div className="hero-copy">
-        <p className="hero-kicker">포트폴리오 / 2026</p>
         <h1>{profile.name}</h1>
         <p className="hero-title">{profile.title}</p>
         <p className="hero-intro">{profile.intro}</p>
@@ -28,19 +27,20 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <div className="hero-panel" aria-label="주요 프로젝트">
-        <p className="hero-panel-label">주요 프로젝트</p>
-        <div className="hero-project-list">
-          {featuredProjects.map((project, index) => (
-            <a className="hero-project-item" href="#projects" key={project.id}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <div>
-                <strong>{project.title}</strong>
-                <p>{project.subtitle}</p>
-              </div>
-            </a>
-          ))}
-        </div>
+      <div className="hero-panel hero-profile-panel" aria-label="프로필 사진">
+        {!photoFailed ? (
+          <figure className="hero-portrait">
+            <img
+              src="/images/profile/profile-photo.jpg"
+              alt="박진원 증명사진"
+              onError={() => setPhotoFailed(true)}
+            />
+          </figure>
+        ) : (
+          <div className="hero-portrait-fallback" aria-label="프로필 사진 대체 영역">
+            <span>{profile.name}</span>
+          </div>
+        )}
       </div>
     </section>
   )
